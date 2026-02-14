@@ -1,0 +1,31 @@
+services:
+
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    container_name: pgbouncer
+    restart: always
+    ports:
+      - 6432:6432
+    environment:
+        - DB_USER=postgres
+        - DB_PASSWORD=password
+        - DB_HOST=postgresql
+        - DB_PORT=5432
+        - DB_NAME=*
+
+        - ADMIN_USERS=postgres
+        - AUTH_TYPE=scram-sha-256
+
+        - LISTEN_ADDR=*
+        - LISTEN_PORT=6432
+
+        - POOL_MODE=transaction
+        - MAX_CLIENT_CONN=999
+        - DEFAULT_POOL_SIZE=20
+        - RESERVE_POOL_SIZE=10
+        - RESERVE_POOL_TIMEOUT=5.0
+    
+networks:
+  default:
+    external: true
+    name: base
